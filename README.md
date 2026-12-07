@@ -20,6 +20,7 @@ The wetware stack is a communication-networking protocol for autonomous **Thinki
 | [`graph-scaling-laws/`](graph-scaling-laws/graph-scaling-laws.md) | Spectral scaling, Kaufman–Oppenheim HDX squads, and `swarm` Rust runner |
 | [`ww-network-primitives/`](ww-network-primitives/ww-network-primitives.md) | `wetware/ww` capability primitives distilled (`WET-163` / `WET-164`: P16 meet-attenuated membranes, recursive closure, epoch guards, `janeway` run) |
 | [`first-principles/`](first-principles/) | First-order logic reduction of stack invariants |
+| [`external-commitments/`](external-commitments/external-commitments.md) | Kernel-external commitment boundary for `web1`/`deep1`/`kline1` (`WET-181`, #46): minimal tuple, K8 finalized reads, `DISCLAIMER`; `check.py` pinned to `web@d8dd920` |
 | [`a2a-comms-protocols/`](a2a-comms-protocols/a2a-comms-protocols.md) | Cross-model messaging measurements and why weights/latents do not travel |
 
 ```sh
