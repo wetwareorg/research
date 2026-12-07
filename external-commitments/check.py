@@ -56,7 +56,7 @@ def load_web() -> ModuleType:
 def kline_head(text: str) -> tuple[str, list[str]]:
     """A kline1 record's %head and stage roots, after checking the head is the chain of its stage roots."""
     lines = text.split("\n")
-    m = re.fullmatch(r"%kline1 stages=([1-9][0-9]?) in=[13] out=[13] uses=(0|[1-9][0-9]*)(?: critic=[0-9a-f]{64})?", lines[0])
+    m = re.fullmatch(r"%kline1 stages=([1-9][0-9]?) in=[13] out=[13] uses=(0|[1-9][0-9]{0,5})(?: critic=[0-9a-f]{64})?", lines[0])
     if not m or not text.endswith("\n") or len(lines) != 3 + int(m[1]) + int(m[2]):
         raise Refusal("bad_kline", "header, line count or final LF")
     n, u = int(m[1]), int(m[2])
@@ -158,6 +158,7 @@ def cases(web):
     yield "parent_unpinned", {**base, "parent_root": r(src)}, {}, "unpinned"
     yield "kline_not_stage", {"web1_root": r(src), "web1_bytes": src, "kline1_head": head}, {"kline": kline}, "bad_commitment"
     yield "kline_short", {**base, "kline1_head": head}, {"kline": kline.replace("stages=1", "stages=2")}, "bad_kline"
+    yield "kline_huge_count", {**base, "kline1_head": head}, {"kline": kline.replace("uses=2", "uses=" + "9" * 5000)}, "bad_kline"
     yield "unfinalized", base, {"read": {**final, "finalized": False}}, "unavailable"
     yield "no_block_hash", base, {"read": {k: v for k, v in final.items() if k != "block_hash"}}, "unavailable"
 
