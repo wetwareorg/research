@@ -55,10 +55,17 @@ def load_web() -> ModuleType:
 
 def kline_head(text: str) -> tuple[str, list[str]]:
     """A kline1 record's %head and stage roots, after checking the head is the chain of its stage roots."""
-    stages = re.findall(r"^%stage \d+ web=([0-9a-f]{64}) d=[13]$", text, re.M)
-    head = re.search(r"^%head ([0-9a-f]{64})$", text, re.M)
-    if not stages or not head:
+    lines = text.split("\n")
+    m = re.fullmatch(r"%kline1 stages=([1-9][0-9]?) in=[13] out=[13] uses=(0|[1-9][0-9]*)(?: critic=[0-9a-f]{64})?", lines[0])
+    if not m or not text.endswith("\n") or len(lines) != 3 + int(m[1]) + int(m[2]):
+        raise Refusal("bad_kline", "header, line count or final LF")
+    n, u = int(m[1]), int(m[2])
+    stages = [re.fullmatch(rf"%stage {i} web=([0-9a-f]{{64}}) d=[13]", lines[1 + i]) for i in range(n)]
+    head = re.fullmatch(r"%head ([0-9a-f]{64})", lines[1 + n])
+    uses = [re.fullmatch(rf"%use {j} deep=[0-9a-f]{{64}} target=[0-9a-f]{{64}} utility=\S+", lines[2 + n + j]) for j in range(u)]
+    if not all(stages) or not head or not all(uses):
         raise Refusal("bad_kline")
+    stages = [s[1] for s in stages]
     h = hashlib.sha256(b"kline1").digest()
     for r in stages:
         h = hashlib.sha256(h + bytes.fromhex(r)).digest()
@@ -150,6 +157,7 @@ def cases(web):
     yield "crossed", {**base, "kline1_head": r(stage)}, {"kline": kline}, "bad_commitment"
     yield "parent_unpinned", {**base, "parent_root": r(src)}, {}, "unpinned"
     yield "kline_not_stage", {"web1_root": r(src), "web1_bytes": src, "kline1_head": head}, {"kline": kline}, "bad_commitment"
+    yield "kline_short", {**base, "kline1_head": head}, {"kline": kline.replace("stages=1", "stages=2")}, "bad_kline"
     yield "unfinalized", base, {"read": {**final, "finalized": False}}, "unavailable"
     yield "no_block_hash", base, {"read": {k: v for k, v in final.items() if k != "block_hash"}}, "unavailable"
 

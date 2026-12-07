@@ -7,7 +7,7 @@ WEB = check.load_web()
 
 class ExternalCommitmentsTest(unittest.TestCase):
     def test_cases(self):
-        self.assertEqual(len(check.run(WEB)), 12)
+        self.assertEqual(len(check.run(WEB)), 13)
 
     def test_disclaimer(self):
         check.check_disclaimer((check.FIXTURES / "DISCLAIMER").read_text())

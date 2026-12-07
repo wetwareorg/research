@@ -39,7 +39,7 @@ Committing a `web1` on chain proves one thing: that exact fit replays determinis
 
 ## 5. Falsification
 
-`check.py` loads `wetwareorg/web` `ref/web.py` at `d8dd9202` and refuses it unless its digest matches. It then runs 12 commitment cases over the `engram` fixtures (`fixtures/`, copied from web at that commit): two that must verify, and ten that must refuse with a named code. It also checks the `DISCLAIMER` boundary.
+`check.py` loads `wetwareorg/web` `ref/web.py` at `d8dd9202` and refuses it unless its digest matches. It then runs 13 commitment cases over the `engram` fixtures (`fixtures/`, copied from web at that commit): two that must verify, and eleven that must refuse with a named code. It also checks the `DISCLAIMER` boundary.
 
 ```sh
 python -m pip install numpy
